@@ -10,6 +10,51 @@
 header{border-bottom:1px solid #ffffff18;background:#07111fe8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:23px;font-weight:850;letter-spacing:-.8px}.brand b{color:var(--mint)}.navright{display:flex;gap:12px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);color:var(--text);cursor:pointer}.btn.primary{background:var(--mint);color:#06201d;border-color:var(--mint);font-weight:800}.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}.eyebrow{color:var(--mint);font-weight:800;letter-spacing:1.8px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2.7px;margin:14px 0}.hero p{color:var(--muted);max-width:570px;font-size:17px}.heroart{border:1px solid #31506a;border-radius:28px;min-height:250px;background:linear-gradient(140deg,#173a4b,#101c34 65%);display:grid;place-items:center;position:relative;overflow:hidden}.chip{width:150px;height:150px;border:2px solid #57e0c0;border-radius:28px;display:grid;place-items:center;font-size:35px;font-weight:900;color:var(--mint);box-shadow:0 0 70px #57e0c044;transform:rotate(-9deg)}.heroart:before,.heroart:after{content:"";position:absolute;border:1px solid #57e0c044;border-radius:50%;width:260px;height:260px}.heroart:after{width:350px;height:350px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:30px;cursor:pointer}.filters button.active{background:#153e3b;color:var(--mint);border-color:#2c8276}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:25px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#12243a,#0d192a);overflow:hidden;display:flex;flex-direction:column}.visual{height:170px;display:grid;place-items:center;background:#f5f7fa;overflow:hidden}.visual img{width:100%;height:100%;object-fit:contain;padding:10px;display:block}.visual span{font-size:37px;color:#0b7568;font-weight:850}.pbody{padding:15px;display:flex;flex-direction:column;flex:1}.tag{font-size:11px;color:var(--mint);text-transform:uppercase;letter-spacing:1px}.product h3{font-size:16px;margin:7px 0}.desc{font-size:13px;color:var(--muted);min-height:40px}.price{font-size:19px;font-weight:800;margin:12px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.product .btn{margin-top:auto}.notice{margin:28px 0;padding:16px 18px;border:1px solid #806d38;border-radius:14px;background:#3c321a55;color:#f2dca4;font-size:13px}footer{border-top:1px solid var(--line);margin-top:55px;padding:28px 0;color:var(--muted);font-size:13px}.cartcount{color:var(--mint);font-weight:800}.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.cartpanel{display:none;position:fixed;inset:0;background:#000b;z-index:20;justify-content:center;align-items:center;padding:18px}.cartbox{width:min(560px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}.cartrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartrow small{display:block;color:var(--muted)}.remove{border:1px solid #8c4b55;background:#3b2029;color:#ffdce1;border-radius:9px;padding:7px 10px;cursor:pointer}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.hero{grid-template-columns:1fr;padding-top:40px}.heroart{min-height:190px}.grid{grid-template-columns:repeat(2,1fr)}.nav{height:64px}.brand{font-size:20px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.navright .pill{padding:8px}.hero h1{letter-spacing:-1.5px}}
 </style>
+
+<style>
+/* BYTEBAZAAR CYBER-TECH STOREFRONT REFRESH */
+:root{--bg:#050a12;--panel:#0b1422;--panel2:#101e30;--line:#1c3549;--text:#eafcff;--muted:#8ca8b9;--mint:#38f5c5;--blue:#38bdf8;--glow:0 0 28px #38f5c522}
+body{background-color:var(--bg);background-image:linear-gradient(#38f5c508 1px,transparent 1px),linear-gradient(90deg,#38f5c508 1px,transparent 1px),radial-gradient(ellipse at 50% -20%,#07566a66,transparent 55%);background-size:34px 34px,34px 34px,auto}
+header{background:#050a12eF;border-bottom:1px solid #38f5c533;box-shadow:0 8px 35px #0008}
+.brand{letter-spacing:-1px;text-shadow:0 0 18px #38f5c544}.brand b{color:var(--mint)}
+.navright .pill{border-color:#244457;background:#0a1725;transition:.2s}.navright .pill:hover{border-color:var(--mint);color:var(--mint);box-shadow:var(--glow)}
+.hero{padding-top:76px;padding-bottom:56px;min-height:420px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:11px;letter-spacing:2.2px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.hero h1{font-weight:900;text-shadow:0 5px 30px #0008}
+.hero p{color:#a7c0d0;line-height:1.8}
+.hero .btn.primary{box-shadow:0 0 25px #38f5c533, inset 0 0 0 1px #ffffff55;transition:.2s}
+.hero .btn.primary:hover{transform:translateY(-3px);box-shadow:0 0 36px #38f5c566}
+.heroart{min-height:300px;border-radius:24px;border-color:#2b6574;background:radial-gradient(circle at center,#0c4651 0,#0b2030 42%,#081321 78%);box-shadow:inset 0 0 60px #38f5c511,0 20px 60px #0007}
+.heroart:before,.heroart:after{border-color:#38f5c533;box-shadow:0 0 25px #38f5c511}
+.chip{background:#071522;border-color:var(--mint);border-radius:22px;box-shadow:0 0 22px #38f5c555,inset 0 0 28px #38f5c51c;transform:rotate(-7deg);text-shadow:0 0 18px #38f5c5;animation:chipFloat 5s ease-in-out infinite}
+@keyframes chipFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(-4deg)}}
+.sectionhead{margin-top:34px}.sectionhead h2{font-size:27px;letter-spacing:-.6px}
+.search{background:#091522;border-color:#234154;outline:none;transition:.2s}.search:focus{border-color:var(--mint);box-shadow:0 0 0 3px #38f5c51a}
+.filters button{background:#0a1724;border-color:#203a4c;color:#9db7c6;transition:.2s}
+.filters button:hover,.filters button.active{background:#0d3435;color:var(--mint);border-color:#2ac9a6;box-shadow:0 0 16px #38f5c51c}
+.grid{gap:18px}
+.product{position:relative;border-radius:17px;border-color:#1e3a4e;background:linear-gradient(155deg,#0e1d2d,#081321 75%);box-shadow:0 12px 30px #0003;transition:transform .22s,border-color .22s,box-shadow .22s}
+.product:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,var(--mint),transparent);opacity:.45}
+.product:hover{transform:translateY(-6px);border-color:#38cdb0;box-shadow:0 18px 42px #0008,0 0 22px #38f5c51a}
+.visual{height:185px;background:linear-gradient(135deg,#eaf1f5,#dce8ee);position:relative}
+.visual:after{content:"BYTEBAZAAR / HARDWARE";position:absolute;left:10px;bottom:8px;padding:3px 7px;background:#061522d9;color:#57f4d0;border:1px solid #57f4d055;border-radius:5px;font:9px ui-monospace,monospace;letter-spacing:1px}
+.pbody{padding:16px}
+.tag{color:#50eac7;font:700 10px ui-monospace,monospace;letter-spacing:1.5px}
+.product h3{font-size:16px;line-height:1.4;color:#effcff}
+.desc{color:#91aaba;line-height:1.55}
+.price{color:#f1fffc;font-size:21px}
+.product .btn{border-color:#2c5263;background:#102638;color:#c9fdf1;font-weight:700;transition:.2s}
+.product .btn:hover{background:var(--mint);border-color:var(--mint);color:#031b18;box-shadow:0 0 20px #38f5c544}
+.notice{background:linear-gradient(110deg,#142b2d,#152338);border-color:#347a70;color:#bff9e9;box-shadow:var(--glow)}
+.cartbox{background:linear-gradient(145deg,#0e1b2b,#07111d);border-color:#2a5365}
+.cartrow{border-color:#1c3549}
+.remove{border-color:#794452;background:#2a1721}
+footer{border-color:#1d3548;color:#7895a8}
+@media(max-width:650px){.hero{padding-top:48px;padding-bottom:34px;min-height:unset}.heroart{min-height:205px}.visual{height:155px}.grid{gap:12px}.pbody{padding:12px}.product h3{font-size:14px}.price{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.chip,.product,.btn{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#"><b>Byte</b>Bazaar<span style="color:var(--mint)">.</span></a><div class="navright"><span class="pill">India-wide</span><a class="pill" href="./admin.html">Admin</a><button class="pill" id="cartBtn">Cart <span class="cartcount" id="cartCount">0</span></button></div></div></header>
