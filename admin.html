@@ -9,11 +9,12 @@
 <section id="loginBox" class="panel login"><h1>Admin Login</h1><p class="muted">केवल अधिकृत एडमिन अकाउंट से लॉगिन करें।</p><div id="loginMsg" class="notice hidden"></div><form id="loginForm"><label class="field">Admin email<input id="email" type="email" value="spyzone1432@gmail.com" autocomplete="username" required></label><label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label><button class="btn primary" style="width:100%">Secure Login</button></form><p class="hint small">यह पैनल Supabase Auth और database RLS से सुरक्षित है। अभी admin account/role बनना बाकी हो सकता है।</p></section>
 <section id="app" class="hidden"><div class="row"><div><h1 style="margin-bottom:0">Admin Dashboard</h1><p class="muted" id="welcome"></p></div><button class="btn" id="refresh">Refresh data</button></div><div id="appMsg" class="notice hidden"></div>
 <div class="grid"><div class="stat"><span class="muted">Products</span><strong id="sProducts">0</strong></div><div class="stat"><span class="muted">Orders</span><strong id="sOrders">0</strong></div><div class="stat"><span class="muted">Customers</span><strong id="sCustomers">0</strong></div><div class="stat"><span class="muted">Paid total</span><strong id="sSales">₹0</strong></div></div>
-<div class="tabs"><button class="btn active" data-tab="inventory">Inventory</button><button class="btn" data-tab="orders">Orders</button><button class="btn" data-tab="customers">Customers</button><button class="btn" data-tab="payments">Payments</button></div>
+<div class="tabs"><button class="btn active" data-tab="inventory">Inventory</button><button class="btn" data-tab="orders">Orders</button><button class="btn" data-tab="customers">Customers</button><button class="btn" data-tab="payments">Payments</button><button class="btn" data-tab="settings">Settings</button></div>
 <section id="tab-inventory" class="panel"><div class="row"><div><h2>Inventory & Products</h2><p class="muted">प्रोडक्ट, कीमत, फोटो URL और स्टॉक बदलें।</p></div><button class="btn primary" id="addProduct">+ Add product</button></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div></section>
 <section id="tab-orders" class="panel hidden"><h2>Orders</h2><div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Tracking / Update</th></tr></thead><tbody id="orderRows"></tbody></table></div></section>
 <section id="tab-customers" class="panel hidden"><h2>Customers</h2><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>User ID</th><th>Joined</th></tr></thead><tbody id="customerRows"></tbody></table></div></section>
 <section id="tab-payments" class="panel hidden"><h2>Payments</h2><div class="tablewrap"><table><thead><tr><th>Order</th><th>Provider</th><th>Payment ID</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="paymentRows"></tbody></table></div></section>
+<section id="tab-settings" class="panel hidden"><h2>Store Settings</h2><p class="muted">दुकान की जानकारी और शिपिंग नियम बदलें।</p><form id="settingsForm"><div class="formgrid"><label class="field">Store Name<input id="stName" required maxlength="100"></label><label class="field">Logo Image URL<input id="stLogo" type="url" placeholder="https://..."></label><label class="field">Contact Email<input id="stEmail" type="email"></label><label class="field">Contact Phone<input id="stPhone" type="tel"></label><label class="field">Shipping Charge (₹)<input id="stShipping" type="number" min="0" step=".01" required></label><label class="field">Free Shipping Above (₹)<input id="stFree" type="number" min="0" step=".01" required></label><label class="field full">Store Address<textarea id="stAddress" rows="3"></textarea></label></div><button class="btn primary">Save Settings</button></form><div id="settingsMsg" class="notice hidden"></div></section>
 </section></main>
 <dialog id="productDialog" style="max-width:620px;width:calc(100% - 24px);background:#101e30;color:#edf5ff;border:1px solid #29415a;border-radius:16px;padding:20px"><form id="productForm"><div class="row"><h2 id="dialogTitle">Add product</h2><button type="button" class="btn" id="closeDialog">✕</button></div><input id="pId" type="hidden"><div class="formgrid"><label class="field">Product name<input id="pName" required></label><label class="field">Slug<input id="pSlug" required></label><label class="field">Category<input id="pCategory" value="Electronics" required></label><label class="field">Price (₹)<input id="pPrice" type="number" min="0" step=".01" required></label><label class="field">Compare at price (₹)<input id="pCompare" type="number" min="0" step=".01"></label><label class="field">Stock<input id="pStock" type="number" min="0" step="1" value="10" required></label><label class="field full">Image URL<input id="pImage" type="url" placeholder="https://..."></label><label class="field full">Description<textarea id="pDesc" rows="3"></textarea></label><label class="field">Status<select id="pStatus"><option value="draft">Draft</option><option value="active">Active</option><option value="archived">Archived</option></select></label></div><div class="actions"><button class="btn primary">Save product</button><button type="button" class="btn" id="cancelDialog">Cancel</button></div></form></dialog>
 <script type="module">
@@ -32,6 +33,22 @@ async function verifyAdmin(){
  if(error||!user)return false;
  return user.email?.toLowerCase()==='spyzone1432@gmail.com' && user.app_metadata?.role==='admin';
 }
+async function loadSettings(){
+ const {data,error}=await sb.from('store_settings').select('*').eq('id',1).maybeSingle();
+ if(error){msg('settingsMsg','सेटिंग्स लोड नहीं हुईं: '+error.message,true);return}
+ const s=data||{};
+ $('stName').value=s.store_name||'ByteBazaar';$('stLogo').value=s.logo_url||'';
+ $('stEmail').value=s.contact_email||'';$('stPhone').value=s.contact_phone||'';
+ $('stShipping').value=(Number(s.shipping_charge_paise||0)/100).toFixed(2);
+ $('stFree').value=(Number(s.free_shipping_threshold_paise||0)/100).toFixed(2);
+ $('stAddress').value=s.store_address||'';
+}
+$('settingsForm').onsubmit=async e=>{
+ e.preventDefault();
+ const data={id:1,store_name:$('stName').value.trim(),logo_url:$('stLogo').value.trim()||null,contact_email:$('stEmail').value.trim()||null,contact_phone:$('stPhone').value.trim()||null,shipping_charge_paise:Math.round(Number($('stShipping').value)*100),free_shipping_threshold_paise:Math.round(Number($('stFree').value)*100),store_address:$('stAddress').value.trim()||null,updated_at:new Date().toISOString()};
+ const {error}=await sb.from('store_settings').upsert(data,{onConflict:'id'});
+ if(error)msg('settingsMsg','सेटिंग्स सेव नहीं हुईं: '+error.message,true);else msg('settingsMsg','सेटिंग्स सफलतापूर्वक सेव हो गईं।');
+};
 async function loadAll(){
  msg('appMsg','डेटा लोड हो रहा है…');
  const results=await Promise.all([
@@ -65,7 +82,7 @@ async function saveOrder(id){const status=document.querySelector('[data-status="
 $('loginForm').onsubmit=async e=>{e.preventDefault();hide('loginMsg');const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg','Login नहीं हुआ: '+error.message,true);return}const ok=await verifyAdmin();if(!ok){await sb.auth.signOut();msg('loginMsg','इस अकाउंट को admin अधिकार नहीं मिले हैं। Supabase में app_metadata.role = admin सेट करना होगा।',true);return}const {data:{user}}=await sb.auth.getUser();showApp(user);await loadAll()};
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 $('refresh').onclick=loadAll;
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['inventory','orders','customers','payments'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['inventory','orders','customers','payments','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='settings')loadSettings()});
 $('addProduct').onclick=()=>{$('productForm').reset();$('pId').value='';$('pStock').value=10;$('pStatus').value='draft';$('dialogTitle').textContent='Add product';$('productDialog').showModal()};
 $('closeDialog').onclick=$('cancelDialog').onclick=()=>$('productDialog').close();
 $('pName').oninput=()=>{if(!$('pId').value)$('pSlug').value=slugify($('pName').value)};
