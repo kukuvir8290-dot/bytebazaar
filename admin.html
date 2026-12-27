@@ -64,8 +64,9 @@ async function loadAll(){
  renderProducts();renderOrders();renderCustomers();renderPayments();msg('appMsg','डेटा अपडेट हो गया।');
 }
 function renderProducts(){
- $('productRows').innerHTML=products.map(p=>'<tr><td><div class="row" style="justify-content:flex-start"><img class="productimg" src="'+esc(p.image_url||'')+'" alt="" onerror="this.style.display=\'none\'"><div><b>'+esc(p.name)+'</b><div class="muted small">'+esc(p.category)+'</div></div></div></td><td>'+rupees(p.price_paise)+'</td><td>'+p.stock+'</td><td><span class="tag">'+esc(p.status)+'</span></td><td><button class="btn" data-edit="'+p.id+'">Edit</button></td></tr>').join('')||'<tr><td colspan="5" class="empty">अभी database में products नहीं हैं। Add product से जोड़ें।</td></tr>';
+ $('productRows').innerHTML=products.map(p=>'<tr><td><div class="row" style="justify-content:flex-start"><img class="productimg" src="'+esc(p.image_url||'')+'" alt="" onerror="this.style.display=\'none\'"><div><b>'+esc(p.name)+'</b><div class="muted small">'+esc(p.category)+'</div></div></div></td><td>'+rupees(p.price_paise)+'</td><td>'+p.stock+'</td><td><span class="tag">'+esc(p.status)+'</span></td><td><button class="btn" data-edit="'+p.id+'">Edit</button> <button class="btn danger" data-delete="'+p.id+'">Delete</button></td></tr>').join('')||'<tr><td colspan="5" class="empty">अभी database में products नहीं हैं। Add product से जोड़ें।</td></tr>';
  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
 }
 function renderOrders(){
  $('orderRows').innerHTML=orders.map(o=>'<tr><td><b>'+esc(o.order_number)+'</b><div class="muted small">'+new Date(o.created_at).toLocaleString('en-IN')+'</div><div class="small">'+esc(JSON.stringify(o.shipping_address||{}))+'</div></td><td>'+esc(o.customer_name)+'<div class="muted small">'+esc(o.customer_phone)+'</div></td><td>'+rupees(o.total_paise)+'</td><td><select data-status="'+o.id+'" class="btn">'+['payment_pending','placed','paid','processing','shipping_pending','shipped','delivered','cancelled','refunded'].map(s=>'<option '+(o.status===s?'selected':'')+' value="'+s+'">'+s+'</option>').join('')+'</select></td><td><input class="btn" style="width:150px" placeholder="Tracking no." id="track-'+o.id+'" value="'+esc(o.tracking_number||'')+'"><button class="btn" data-saveorder="'+o.id+'">Save</button></td></tr>').join('')||'<tr><td colspan="5" class="empty">अभी कोई ऑर्डर नहीं है।</td></tr>';
@@ -76,6 +77,17 @@ function renderCustomers(){
 }
 function renderPayments(){
  $('paymentRows').innerHTML=payments.map(p=>'<tr><td>'+esc(p.order_id)+'</td><td>'+esc(p.provider)+'</td><td>'+esc(p.provider_payment_id||p.provider_order_id||'—')+'</td><td>'+rupees(p.amount_paise)+'</td><td>'+esc(p.status)+'</td><td>'+new Date(p.created_at).toLocaleString('en-IN')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">अभी कोई payment record नहीं है।</td></tr>';
+}
+async function deleteProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ if(!confirm('क्या आप "'+p.name+'" को Inventory से हमेशा के लिए हटाना चाहते हैं? यह कार्रवाई वापस नहीं होगी।'))return;
+ const {error}=await sb.from('products').delete().eq('id',id);
+ if(error){
+  if(error.code==='23503')msg('appMsg','यह प्रोडक्ट पुराने ऑर्डर में मौजूद है, इसलिए इसे स्थायी रूप से नहीं हटाया जा सकता। Edit में जाकर Status को Archived करें।',true);
+  else msg('appMsg','Product delete नहीं हुआ: '+error.message,true);
+  return;
+ }
+ msg('appMsg','Product Inventory से हटा दिया गया।');await loadAll();
 }
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('dialogTitle').textContent='Edit product';$('pId').value=p.id;$('pName').value=p.name;$('pSlug').value=p.slug;$('pCategory').value=p.category;$('pPrice').value=(p.price_paise/100).toFixed(2);$('pCompare').value=p.compare_at_price_paise==null?'':(p.compare_at_price_paise/100).toFixed(2);$('pStock').value=p.stock;$('pImage').value=p.image_url||'';$('pDesc').value=p.description||'';$('pStatus').value=p.status;$('productDialog').showModal()}
 async function saveOrder(id){const status=document.querySelector('[data-status="'+id+'"]').value;const tracking=$('track-'+id).value.trim();const {error}=await sb.from('orders').update({status,tracking_number:tracking}).eq('id',id);if(error)msg('appMsg','Order update नहीं हुआ: '+error.message,true);else{msg('appMsg','Order अपडेट हो गया।');await loadAll()}}
